@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: transparent;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1280px;
+    height: 720px;
+  }
+  .container {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    border-radius: 28px;
+    overflow: hidden;
+  }
+  /* Só a borda animada, centro 100% vazado */
+  .neon-border {
+    position: absolute;
+    inset: 0;
+    padding: 8px; /* espessura da luz */
+    border-radius: 28px;
+    background: transparent;
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .neon-border::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0%,
+      #9b30ff 18%,
+      #00f0ff 36%,
+      transparent 55%
+    );
+    animation: spin 4s linear infinite;
+  }
+  .frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 2;
+    pointer-events: none;
+  }
+  @keyframes spin {
+    100% { transform: rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="neon-border"></div>
+    <img src="moldura.png" class="frame" alt="">
+  </div>
+</body>
+</html>
