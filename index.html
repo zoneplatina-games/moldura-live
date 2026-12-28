@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <style>
@@ -9,64 +9,116 @@
     background: transparent;
     overflow: hidden;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     width: 1280px;
-    height: 720px;
+    height: 820px;
   }
+
   .container {
     position: relative;
     width: 1280px;
     height: 720px;
-    border-radius: 28px;
-    overflow: hidden;
   }
-  /* Só a borda animada, centro 100% vazado */
-  .neon-border {
-    position: absolute;
-    inset: 0;
-    padding: 8px; /* espessura da luz */
-    border-radius: 28px;
-    background: transparent;
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-            mask-composite: exclude;
-    pointer-events: none;
-    z-index: 1;
-  }
-  .neon-border::before {
-    content: "";
-    position: absolute;
-    inset: -50%;
-    background: conic-gradient(
-      from 0deg,
-      transparent 0%,
-      #9b30ff 18%,
-      #00f0ff 36%,
-      transparent 55%
-    );
-    animation: spin 4s linear infinite;
-  }
+
+  /* 1. Sua moldura PNG original como base */
   .frame {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: contain;
-    z-index: 2;
+    z-index: 1;
     pointer-events: none;
   }
-  @keyframes spin {
-    100% { transform: rotate(360deg); }
+
+  /* 2. Camada de luz neon MAIS FORTE recortada dentro da moldura.png */
+  .frame-glow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+
+    -webkit-mask-image: url("moldura.png");
+    -webkit-mask-size: contain;
+    -webkit-mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-image: url("moldura.png");
+    mask-size: contain;
+    mask-position: center;
+    mask-repeat: no-repeat;
+
+    mix-blend-mode: screen;
+    opacity: 1;
+    filter: brightness(1.4) saturate(1.5);
+  }
+
+  /* Feixes de luz roxa e ciano girando por dentro da moldura */
+  .frame-glow::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1600px;
+    height: 1600px;
+    transform: translate(-50%, -50%);
+    background: conic-gradient(
+      from 0deg,
+      transparent 0%,
+      #b026ff 12%,
+      #00f7ff 24%,
+      transparent 36%,
+      transparent 50%,
+      #b026ff 62%,
+      #00f7ff 74%,
+      transparent 86%
+    );
+    animation: spin-light 3s linear infinite;
+  }
+
+  /* Plaquinha do Último Seguidor embaixo */
+  .follower-bar {
+    position: relative;
+    margin-top: -12px;
+    width: 560px;
+    height: 64px;
+    border-radius: 14px;
+    background: rgba(15, 10, 30, 0.85);
+    border: 2px solid #9b30ff;
+    box-shadow: 0 0 22px rgba(176, 38, 255, 0.8), inset 0 0 14px rgba(0, 247, 255, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+  }
+
+  .follower-bar .label {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #00f7ff;
+    text-transform: uppercase;
+    margin-right: 12px;
+  }
+
+  @keyframes spin-light {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to   { transform: translate(-50%, -50%) rotate(360deg); }
   }
 </style>
 </head>
 <body>
   <div class="container">
-    <div class="neon-border"></div>
-    <img src="moldura.png" class="frame" alt="">
+    <img src="moldura.png" class="frame" alt="Platina Zone">
+    <div class="frame-glow"></div>
+  </div>
+
+  <div class="follower-bar">
+    <span class="label">ÚLTIMO SEGUIDOR:</span>
   </div>
 </body>
 </html>
